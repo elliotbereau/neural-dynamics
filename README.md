@@ -1,66 +1,68 @@
-# Modélisation de l’activité électrique du cerveau
+# Nonlinear Dynamics & Numerical Optimisation
 
-**Projet de mathématiques appliquées — Dynamique non linéaire et optimisation numérique · École Centrale de Lyon · S5 MTH · septembre 2025–janvier 2026**
+**Applied mathematics project · École Centrale de Lyon · S5 MTH · September 2025–January 2026**
 
-Projet réalisé par **Elliot Béreau**. À partir d’un modèle de réseau de neurones biologiques en temps continu, le travail étudie un système d’équations différentielles couplées non linéaires : comparaison des activations ReLU et logistique, étude des équilibres et de leur stabilité, puis exploration des effets de différentes matrices de connectivité.
+Individual project by **Elliot Béreau**. This work studies a continuous-time neural network model through coupled nonlinear ordinary differential equations. It compares ReLU and logistic activation functions, examines equilibria and their stability, and explores how connectivity structure shapes collective activity.
 
-Le volet numérique traite ensuite un problème inverse : ajuster les 100 coefficients d’une matrice de connectivité pour rapprocher le champ du modèle d’une dynamique cible, en calculant le gradient analytique puis en appliquant une descente de gradient. Le projet aborde aussi l’optimisation avec un input aléatoire et la propagation des incertitudes par simulation de Monte Carlo, avec estimation statistique de la probabilité de dépassement.
+The numerical work includes an inverse calibration problem: adjusting the 100 coefficients of a connectivity matrix to match a target model vector field. The gradient is derived analytically and used in gradient descent. Further experiments consider optimisation with a random input and Monte Carlo uncertainty propagation, including an estimate of the probability of exceeding a specified trajectory deviation.
 
-Le projet a été mené de septembre 2025 à janvier 2026 ; le dépôt a été organisé et mis en ligne ultérieurement pour en présenter les programmes et les résultats. **Neural Dynamics** est le nom du dépôt ; le titre académique est celui indiqué ci-dessus.
+The academic project ran from September 2025 to January 2026. The repository was organised and published later to present its code and results. Neural Dynamics is the repository name; the academic project title is given above.
 
-Documents : [sujet original de Centrale Lyon (PDF)](docs/academic/sujet-original.pdf) · [rapport mis en forme pour le dépôt (PDF)](docs/academic/rapport-complet.pdf) · [version détaillée en Markdown](docs/academic/RAPPORT.md) · [documents initiaux](docs/academic/documents-initiaux).
+Project documents: [original assignment (French PDF)](docs/academic/sujet-original.pdf) · [formatted project report (French PDF)](docs/academic/rapport-complet.pdf) · [detailed report (French Markdown)](docs/academic/RAPPORT.md) · [initial project materials](docs/academic/documents-initiaux).
+
+The model is
 
 $$
 \frac{dS}{dt}=-\lambda S+\Phi(WS+B).
 $$
 
-Les poids de la matrice $W$ décrivent les connexions entre neurones. Le vecteur $B$ représente un input extérieur, et la fonction $\Phi$ est une ReLU ou une sigmoïde logistique.
+Here, $W$ represents the connectivity matrix, $B$ an external input, and $\Phi$ is either a ReLU or logistic activation function.
 
-![Activité qui se propage dans un réseau à connectivité décalée](docs/figures/q2-28.png)
+![Activity propagating through a ring network with shifted connectivity](docs/figures/q2-28.png)
 
-*Une connectivité asymétrique produit ici une activité qui se déplace sur le cercle de neurones. À gauche, la modulation ReLU ; à droite, la logistique.*
+*In this example, asymmetric connectivity produces activity that propagates around a ring of neurons. ReLU activation is shown on the left and logistic activation on the right.*
 
-## Travail réalisé dans le cadre du projet
+## Work completed
 
-### Partir de comportements simples
+### Two-neuron dynamics
 
-Les premières expériences portent sur deux neurones. On fait varier leurs connexions pour observer les équilibres, la compétition entre deux activités et l'effet de la saturation. Ce cas permet de lire directement les trajectoires dans un plan de phase et de comprendre les limites du modèle avant d'augmenter sa taille.
+The initial experiments vary the connections between two neurons to examine equilibria, competition between activities, and saturation. Phase-plane trajectories make the dynamics directly interpretable and help establish the model's behaviour before increasing its size.
 
-### Changer la structure du réseau
+### Network connectivity
 
-On passe ensuite à 100 neurones, avec des connexions aléatoires, locales ou organisées sur un cercle. L'objectif est de distinguer une activité qui suit le signal extérieur d'une structure produite par le réseau lui-même. Les expériences font apparaître des activités presque uniformes, des pics localisés et des ondes progressives.
+The simulations then consider 100 neurons with random, local, and ring-structured connectivity. The experiments distinguish activity driven by the external input from patterns generated by the network itself, including near-uniform states, localised peaks, and travelling waves.
 
-### Passer de la simulation à la calibration
+### Inverse calibration
 
-Une fois ces comportements explorés, on cherche une matrice de connectivité capable de reproduire une dynamique cible. Le gradient du critère est calculé analytiquement, puis utilisé dans une descente de gradient. L'ajustement porte sur le champ de vecteurs le long d'une trajectoire ; les trajectoires sont ensuite comparées pour évaluer le résultat.
+The calibration task seeks a connectivity matrix whose vector field matches a target along a trajectory. An analytical gradient is used in gradient descent; the resulting trajectories are then compared with the target.
 
-### Examiner la sensibilité du modèle
+### Stochastic input and uncertainty
 
-Enfin, on perturbe les conditions initiales et l'input extérieur. Une estimation Monte Carlo mesure la probabilité de dépasser un écart donné à la trajectoire de référence. Un gradient stochastique permet aussi d'explorer la calibration lorsque l'input est incertain.
+Additional experiments perturb initial conditions and the external input. Monte Carlo simulation estimates the probability of exceeding a chosen deviation from a reference trajectory. A stochastic-gradient method is also used to explore calibration under uncertain input.
 
-[Lire l'étude numérique et les résultats détaillés](docs/study.md)
+See the [numerical study and detailed results](docs/study.md).
 
-## Quelques résultats
+## Selected numerical results
 
-- La structure des connexions change fortement l'activité collective : les expériences passent d'un état presque uniforme à des pics ou à une activité qui se propage.
-- Dans l'exemple de calibration à dix neurones, le critère passe d'environ **11,98 à 0,000837** après **19 999 mises à jour**. Ce résultat concerne la dynamique cible étudiée, sans établir l'unicité de la matrice obtenue.
-- Pour l'exemple de perturbation des conditions initiales, la réexécution à graine fixée donne **12,4 % de dépassements** du seuil choisi sur **1 000 tirages**. L'étude précise l'incertitude d'échantillonnage et les limites de la recherche d'un seuil de variabilité.
+- In the reported 10-neuron calibration example, the objective decreases from approximately **11.98** to **0.000837** after **19,999 updates**. This concerns the selected target dynamics and does not establish that the fitted matrix is unique.
+- In the fixed-seed initial-condition experiment, **12.4%** of **1,000 draws** exceed the selected threshold. The estimate is specific to the model, discretisation, random draws, and threshold; the study discusses sampling uncertainty and the limitations of choosing a variability threshold.
+- Across the connectivity experiments, collective activity ranges from near-uniform states to localised peaks and propagating patterns.
 
-Les notebooks contiennent leurs résultats et leurs figures. Les calculs Monte Carlo dépendent du modèle, de la discrétisation et des tirages retenus.
+Notebook outputs and figures are included in the repository. Monte Carlo estimates depend on the model assumptions, numerical discretisation, and sampled draws.
 
-## Explorer le dépôt
+## Repository structure
 
-| Dossier | Contenu |
+| Path | Contents |
 | --- | --- |
-| [src/neural_dynamics](src/neural_dynamics) | Fonctions partagées du modèle, du champ cible et des tracés. |
-| [experiments](experiments) | Explorations à deux neurones et des structures de connectivité. |
-| [notebooks](notebooks) | Calibration, gradient stochastique et propagation des incertitudes. |
-| [tests](tests) | Vérifications numériques des fonctions et du gradient. |
-| [docs](docs) | Étude détaillée, figures et documents académiques. |
+| src/neural_dynamics/ | Shared model, target vector field, and plotting functions |
+| experiments/ | Two-neuron and network-connectivity explorations |
+| notebooks/ | Connectivity calibration, stochastic-gradient experiments, and uncertainty propagation |
+| tests/ | Numerical checks for model functions and the gradient |
+| docs/ | Detailed study, figures, and academic project documents |
 
-## Reproduire les expériences
+## Reproducing the work
 
-Depuis la racine du dépôt, créer un environnement Python puis installer le projet :
+From the repository root, create a Python environment and install the project with its notebook dependencies:
 
 ```bash
 python3 -m venv .venv
@@ -68,32 +70,26 @@ source .venv/bin/activate
 python -m pip install -e ".[notebooks]"
 ```
 
-Sur Windows, remplacer la commande d'activation par `.venv\Scripts\activate`.
+On Windows, activate the environment with .venv\Scripts\activate.
 
-Pour lancer les explorations :
+Run the experiment scripts:
 
 ```bash
 python experiments/two_neurons.py
 python experiments/network_connectivity.py
 ```
 
-Pour ouvrir les notebooks :
+Launch JupyterLab with python -m jupyterlab, then run the notebooks in order:
 
-```bash
-python -m jupyterlab
-```
+- [Connectivity calibration](notebooks/connectivity_calibration.ipynb)
+- [Initial-condition uncertainty](notebooks/initial_state_uncertainty.ipynb)
 
-- [Calibration de la connectivité](notebooks/connectivity_calibration.ipynb)
-- [Incertitudes sur les conditions initiales](notebooks/initial_state_uncertainty.ipynb)
-
-Les cellules sont à exécuter dans l'ordre. Les scripts ouvrent plusieurs figures et les calculs Monte Carlo peuvent prendre quelques minutes selon la machine.
-
-Pour exécuter les quatre vérifications numériques :
+The scripts open several figures. Monte Carlo runs may take a few minutes, depending on the machine. Run the four existing numerical checks with:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## Pistes pour la suite
+## Further work
 
-Les prolongements éventuels seront définis séparément, après discussion. Ils ne font pas partie du travail réalisé dans le cadre du projet S5 MTH présenté ici.
+Any extensions will be defined separately. They are outside the completed S5 MTH project described here.
