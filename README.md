@@ -1,10 +1,12 @@
 # Modélisation de l’activité électrique du cerveau
 
-**Projet de mathématiques appliquées — S5 MTH, École Centrale de Lyon, 2025–2026**
+**Projet de mathématiques appliquées — Dynamique non linéaire et optimisation numérique · École Centrale de Lyon · S5 MTH · septembre 2025–janvier 2026**
 
-Projet réalisé par **Elliot Béreau** dans le cadre de ce cours : étude d’un modèle de réseau de neurones en temps continu, simulations des effets de la connectivité, calibration des connexions et analyse de perturbations. **Neural Dynamics** est le nom du dépôt ; le titre du projet académique est celui indiqué ci-dessus.
+Projet réalisé par **Elliot Béreau**. À partir d’un modèle de réseau de neurones biologiques en temps continu, le travail étudie un système d’équations différentielles couplées non linéaires : comparaison des activations ReLU et logistique, étude des équilibres et de leur stabilité, puis exploration des effets de différentes matrices de connectivité.
 
-Le travail a été réalisé pendant l’année universitaire 2025–2026 ; le dépôt a été organisé et mis en ligne ultérieurement pour en présenter les programmes et les résultats.
+Le volet numérique traite ensuite un problème inverse : ajuster les 100 coefficients d’une matrice de connectivité pour rapprocher le champ du modèle d’une dynamique cible, en calculant le gradient analytique puis en appliquant une descente de gradient. Le projet aborde aussi l’optimisation avec un input aléatoire et la propagation des incertitudes par simulation de Monte Carlo, avec estimation statistique de la probabilité de dépassement.
+
+Le projet a été mené de septembre 2025 à janvier 2026 ; le dépôt a été organisé et mis en ligne ultérieurement pour en présenter les programmes et les résultats. **Neural Dynamics** est le nom du dépôt ; le titre académique est celui indiqué ci-dessus.
 
 Documents : [sujet original de Centrale Lyon (PDF)](docs/academic/sujet-original.pdf) · [rapport mis en forme pour le dépôt (PDF)](docs/academic/rapport-complet.pdf) · [version détaillée en Markdown](docs/academic/RAPPORT.md) · [documents initiaux](docs/academic/documents-initiaux).
 
