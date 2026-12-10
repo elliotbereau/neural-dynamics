@@ -7,7 +7,7 @@ import scipy.linalg as lng
 import matplotlib.pyplot as plt
 import numpy.random as rd
 
-rd.seed(7)  # Graine fixe pour reproduire les figures.
+rd.seed(7)  # Fixed seed for reproducible figures.
 from scipy.integrate import odeint, quad
 from scipy.optimize import fsolve
 from matplotlib import cm
@@ -18,7 +18,7 @@ from matplotlib import cm
 
 def dist(i,j,n):
     """
-    Distance circulaire sur les entiers de 0 à n vu comme un cercle.
+    Circular distance between integer indices on a ring.
     """
     if abs(i-j) < n/2:
         return abs(i-j)
@@ -60,9 +60,15 @@ def plot_n_t(s_1,s_2,n,t):
 
     c_1 = ax[0].pcolor(N, T, s_1,  cmap=cm.jet, shading='auto')
     fig.colorbar(c_1, ax=ax[0])
+    ax[0].set_title("ReLU activation")
+    ax[0].set_xlabel("Neuron index")
+    ax[0].set_ylabel("Time")
 
     c_1 = ax[1].pcolor(N, T, s_2,  cmap=cm.jet, shading='auto')
     fig.colorbar(c_1, ax=ax[1])
+    ax[1].set_title("Logistic activation")
+    ax[1].set_xlabel("Neuron index")
+    ax[1].set_ylabel("Time")
 
 
     fig.show()
@@ -73,11 +79,15 @@ def plot_W_B(W, B, Wmin, Wmax) :
      # figsize=(9, 4)
     fig, ax = plt.subplots(1, 2,);
     im = ax[0].imshow(W, cmap="seismic", vmin=Wmin, vmax=Wmax)
-    ax[0].set_title("Matrice de connexion W")
+    ax[0].set_title("Connectivity matrix W")
+    ax[0].set_xlabel("Source neuron j")
+    ax[0].set_ylabel("Receiving neuron i")
     # cax = plt.axes([0.46, 0.1, 0.02, 0.8])
     fig.colorbar(im, ax=ax[0])
     ax[1].plot(B)
-    ax[1].set_title("B_i en fonction de i")
+    ax[1].set_title("External input B_i")
+    ax[1].set_xlabel("Neuron index i")
+    ax[1].set_ylabel("Input")
     plt.show()
 
     return None
@@ -88,6 +98,11 @@ def plot_all_neurons(s_1, s_2, t):
     for i in range(s_1.shape[1]):
         ax[0].plot(t,s_1[:,i])
         ax[1].plot(t,s_2[:,i])
+    ax[0].set_title("ReLU activation")
+    ax[1].set_title("Logistic activation")
+    for axis in ax:
+        axis.set_xlabel("Time")
+        axis.set_ylabel("Activity")
     fig.show()
 
     return None
@@ -97,6 +112,11 @@ def plot_final_state(s_1, s_2):
     fig, ax = plt.subplots(1,2)
     ax[0].plot(np.arange(1,s_1.shape[1]+1),s_1[-1,:])
     ax[1].plot(np.arange(1,s_2.shape[1]+1),s_2[-1,:])
+    ax[0].set_title("ReLU activation")
+    ax[1].set_title("Logistic activation")
+    for axis in ax:
+        axis.set_xlabel("Neuron index")
+        axis.set_ylabel("Final activity")
     fig.show()
 
     return None
@@ -112,7 +132,7 @@ t = np.linspace(0,T,nt)
 dt = t[1]-t[0]
 
 
-## Cas 1 : chaque neurone se connecte aléatoirement à k autres neurones avec une force aléatoire uniforme entre -1/k et 1/k.
+## Case 1: each neuron connects to k randomly selected neurons with weights sampled uniformly from [-1/k, 1/k].
 
 n=100
 k=10
@@ -142,7 +162,7 @@ plot_final_state(s_1, s_2)
 plot_n_t(s_1,s_2,n,t)
 
 
-## Cas 2 : chaque neurone se connecte ses voisins avec une force qui dépend de la distance, toujours positive et input B gaussien centré sur le neurone n/2
+## Case 2: positive distance-dependent local connectivity with a Gaussian external input centred on neuron n/2.
 n=100
 
 W = np.zeros((n,n))
@@ -166,7 +186,7 @@ plot_final_state(s_1, s_2)
 plot_n_t(s_1,s_2,n,t)
 
 
-## Cas 3 : chaque neurone se connecte ses voisins avec une force qui dépend de la distance, toujours négative
+## Case 3: negative distance-dependent local connectivity.
 n=100
 
 W = np.zeros((n,n))
@@ -193,7 +213,7 @@ plot_n_t(s_1,s_2,n,t)
 
 
 
-## Cas 4 : chaque neurone se connecte ses voisins avec une force qui dépend de la distance, toujours négative
+## Case 4: oscillatory distance-dependent connectivity with a sine profile; the initial state activates neuron 50.
 n=100
 
 W = np.zeros((n,n))
@@ -222,7 +242,7 @@ plot_n_t(s_1,s_2,n,t)
 
 
 
-## Cas 5 : chaque neurone se connecte ses voisins avec une force qui dépend de la distance, toujours négative
+## Case 5: oscillatory distance-dependent connectivity with a cosine profile; the initial state activates neuron 20.
 n=100
 
 W = np.zeros((n,n))
@@ -253,7 +273,7 @@ plot_n_t(s_1,s_2,n,t)
 
 
 
-## Cas 6 : chaque neurone se connecte ses voisins avec une force qui dépend de la distance en oscillant rapidement entre positif et négatif
+## Case 6: rapidly oscillating distance-dependent connectivity with positive and negative weights.
 n=100
 
 W = np.zeros((n,n))
@@ -283,10 +303,10 @@ plot_n_t(s_1,s_2,n,t)
 
 
 
-## Cas 6 : chaque neurone se connecte ses voisins avec une force qui dépend de la distance avec une composante assymétrique
+## Case 7: distance-dependent connectivity with an asymmetric shift.
 n=100
 
-# Pour celui-là on regarde sur un temps plus long
+# Use a longer simulation horizon for this case.
 T = 50
 nt = 5000
 t = np.linspace(0,T,nt)

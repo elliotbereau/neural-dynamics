@@ -16,4 +16,4 @@ The code and notebooks are organised by topic:
 
 Course-provided assignment sheets and initial teaching materials have been removed from the current branch because their redistribution rights were not established. Earlier Git commits may still contain those files; the repository history has been preserved.
 
-The self-authored detailed report files in this folder remain in French. The English README and numerical study are the maintained summaries for readers who want the methods and results in English.
+A legacy detailed report in French is retained for historical context, but it contains links to course materials that are no longer distributed from this branch. For the maintained English account of the methods and results, use the [numerical study](../study.md).

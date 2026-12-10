@@ -1,6 +1,6 @@
-# Modélisation de l'activité électrique du cerveau
+# Modelling Neural Activity
 
-[Rapport PDF avec le sujet en annexe](rapport-complet.pdf) · [Sujet original](sujet-original.pdf) · [Programmes et notebooks](#programmes)
+This legacy report was written in French for the original S5 applied mathematics project. Its accompanying PDF and instructor-provided assignment materials are not distributed in this repository because redistribution rights were not established. See the [maintained English numerical study](../study.md) and [repository overview](../../README.md) for the current project description and reproducibility instructions.
 
 ## Sommaire
 
@@ -37,7 +37,7 @@ Le travail a été réalisé avant la création du dépôt. Sa mise en ligne reg
 | Question 5 | Optimisation avec un input extérieur aléatoire. |
 | Annexe | Sujet original complet, reproduit à la fin du PDF. |
 
-Les programmes, les notebooks et les documents initiaux accompagnent le rapport. Les rappels d'énoncé placés en tête de chaque question servent à la lecture ; le PDF original reste la référence pour le texte intégral.
+The current repository contains the maintained source code and notebooks listed in its English overview. This legacy report refers to course materials and files that are no longer included in the current branch; those references are retained here only as historical context.
 
 <a id="modele"></a>
 
@@ -378,29 +378,8 @@ La baisse du critère est rapide au début de l'expérience, puis plus lente. Le
 
 <a id="programmes"></a>
 
-## Programmes, résultats et documents initiaux
+## Historical project files
 
-| Fichier | Rôle |
-| --- | --- |
-| Question1.py | Exploration des cinq configurations à deux neurones. |
-| Question2.py | Exploration de sept constructions de connectivité. |
-| projet.py | Fonctions partagées : modulations, champ cible, normes et tracés. |
-| question3et5.ipynb | Calculs de calibration et de gradient stochastique. |
-| question4.ipynb | Estimations Monte Carlo et recherche du seuil de variabilité. |
-| test_numerics.py | Quatre vérifications numériques, dont le contrôle du gradient. |
+The detailed report below records the original project analysis. Its accompanying PDF and course-provided assignment sheets were removed from the current branch because redistribution rights were not established. Some older Git commits may still contain these materials; the repository history has been preserved.
 
-Les programmes existants constituent la base du dépôt. La mise en forme regroupe les questions, précise les légendes et présente les figures dans un ordre commun. Les longues séries de tracés des notebooks ont été regroupées pour faciliter la lecture.
-
-Les ajustements de calcul sont limités : suppression d'un import SciPy inutilisé devenu incompatible, contrôle de la norme du résidu pour la recherche d'équilibres, sélection de voisins distincts dans le réseau aléatoire et fixation des tirages pour la reproductibilité. Dans la recherche du seuil de la question 4, les mêmes réalisations normales sont utilisées pour chaque sigma.
-
-Le module projet.py est conservé sans modification. Les descentes de gradient gardent leurs paramètres et leurs critères initiaux. Les documents PDF fournis au départ restent accessibles dans docs/documents-initiaux ; ils peuvent contenir des valeurs Monte Carlo différentes, correspondant à d'autres tirages.
-
-Le modèle étudié est un modèle d'activité neuronale en temps continu. Le travail présenté ici ne comprend pas encore d'architecture de deep learning ni de Neural ODE entraînée par différentiation à travers un solveur.
-
-Le sujet original complet suit en annexe. Il est également fourni séparément dans docs/sujet-original.pdf.
-
-## Sujet original et documents initiaux
-
-Le [sujet complet](sujet-original.pdf) est reproduit sans modification en annexe du [rapport PDF](rapport-complet.pdf).
-
-Documents initiaux : [Question 1](documents-initiaux/question1.pdf), [Question 2](documents-initiaux/question2.pdf), [Questions 3 et 5](documents-initiaux/questions3et5.pdf), [Question 4](documents-initiaux/question4.pdf).
+The maintained English documentation describes the files currently available, the implemented methods and the reproduction steps. See the [numerical study](../study.md) and [main README](../../README.md).

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "neural-dynamics"
 version = "0.1.0"
-description = "Simulation, calibration et incertitudes dans les réseaux de neurones en temps continu"
+description = "Simulation, calibration and uncertainty analysis in continuous-time neural networks"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8"]

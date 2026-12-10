@@ -15,8 +15,7 @@ from matplotlib import cm
 
 
 def Phi_1(x):
-    """
-    Modulation ReLU. Maximum artificiel à 1000 pour éviter les overflow.
+    """Apply ReLU modulation with an upper cap to avoid overflow.
     """
     y = x.copy()
     for i in range(y.size):
@@ -24,42 +23,36 @@ def Phi_1(x):
     return y
 
 def Phi_2(x,b=1):
-    """
-    Modulation logistique
+    """Apply logistic modulation.
     """
     return 1/(1+np.exp(-b*x))
 
 
 def f_1(s, t, W, B):
-    """
-    champ de vecteur pour odeint avec ReLU
+    """Vector field for odeint with ReLU activation.
     """
     return -l*s + Phi_1(np.dot(W,s)+B)
 
 
 def f_1_s(s, W, B):
-    """
-    champ de vecteur sans le temps pour trouver les états stationnaire avec ReLU
+    """Autonomous vector field for finding ReLU equilibria.
     """
     return -l*s + Phi_1(np.dot(W,s)+B)
 
 
 def f_2(s, t, W, B, b):
-    """
-    champ de vecteur pour odeint avec la logistique
+    """Vector field for odeint with logistic activation.
     """
     return -l*s + Phi_2(np.dot(W,s)+B, b)
 
 
 def f_2_s(s, W, B, b):
-    """
-    champ de vecteur sans le temps pour trouver les états stationnaire avec la logistique
+    """Autonomous vector field for finding logistic-activation equilibria.
     """
     return -l*s + Phi_2(np.dot(W,s)+B, b)
 
 def find_equ_1(param, rg=[2,2]):
-    """
-    Pour trouver les points stationnaires avec ReLU
+    """Find stationary points under ReLU activation.
     """
     L = []
     W, B = param
@@ -73,8 +66,7 @@ def find_equ_1(param, rg=[2,2]):
 
 
 def find_equ_2(param, rg=[2.5,2.5]):
-    """
-    Pour trouver les points stationnaires avec la logistique
+    """Find stationary points under logistic activation.
     """
     L = []
     W, B, b = param
@@ -87,8 +79,7 @@ def find_equ_2(param, rg=[2.5,2.5]):
     return L
 
 def plot_traj(l, W, B, b, rg=1, pts=10):
-    """
-    Affiche trajectoires partant de 100 points (i,j) placés sur une grille dans le carré [0,2]x[0,2]
+    """Plot phase-plane trajectories from a 10-by-10 grid of initial states.
     """
 
     equs_1 = find_equ_1((W, B), rg=[2*rg,2*rg])
@@ -120,7 +111,7 @@ def plot_traj(l, W, B, b, rg=1, pts=10):
     return None
 
 
-## Grille de temps
+## Time grid
 
 T = 200
 nt = 5000
@@ -129,7 +120,7 @@ t = np.linspace(0,T,nt)
 
 ## Exemples
 
-# Cas 1 : auto-inhibition et inter-excitations
+# Case 1: self-inhibition and mutual excitation
 l = 1
 W = np.array([[-2,1],[1,-2]])
 B = np.array((1,2))
@@ -137,7 +128,7 @@ B = np.array((1,2))
 plot_traj(l, W, B, 1)
 
 
-# Cas 2 : auto-inhibition et forte inter-excitations
+# Case 2: self-inhibition and strong mutual excitation
 l = 1
 W = np.array([[-1,3],[3,-1]])
 B = np.array((1,1))
@@ -146,7 +137,7 @@ plot_traj(l, W, B, 1)
 
 
 
-# Cas 3 : auto-excitation et inter-inhibition
+# Case 3: self-excitation and mutual inhibition
 l = 1
 W = np.array([[0.5,-1],[-1,0.5]])
 B = np.array((1,1))
@@ -156,7 +147,7 @@ plot_traj(l, W, B, 1)
 
 
 
-# Cas 4 : auto-excitation et forte inter-inhibition
+# Case 4: self-excitation and strong mutual inhibition
 l=1
 W = np.array([[0.5,-3],[-3,0.5]])
 B = np.array((1,1))
@@ -165,7 +156,7 @@ plot_traj(l, W, B, 1)
 
 
 
-# Cas 5 : auto-excitation et inter-inhibition equilibrée avec inhibition extérieure
+# Case 5: balanced self-excitation and mutual inhibition with external inhibition
 l=1/15
 W = np.array([[1.6,-1.9],[-1.9,1.6]])
 B = np.array((-11.4,-11.4))
