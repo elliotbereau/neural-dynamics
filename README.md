@@ -4,6 +4,8 @@
 
 Projet réalisé par **Elliot Béreau** dans le cadre de ce cours : étude d’un modèle de réseau de neurones en temps continu, simulations des effets de la connectivité, calibration des connexions et analyse de perturbations. **Neural Dynamics** est le nom du dépôt ; le titre du projet académique est celui indiqué ci-dessus.
 
+Le travail a été réalisé pendant l’année universitaire 2025–2026 ; le dépôt a été organisé et mis en ligne ultérieurement pour en présenter les programmes et les résultats.
+
 Documents : [sujet original de Centrale Lyon (PDF)](docs/academic/sujet-original.pdf) · [rapport mis en forme pour le dépôt (PDF)](docs/academic/rapport-complet.pdf) · [version détaillée en Markdown](docs/academic/RAPPORT.md) · [documents initiaux](docs/academic/documents-initiaux).
 
 $$
