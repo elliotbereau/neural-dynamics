@@ -2,9 +2,11 @@
 
 Le point de départ est le projet S5 MTH *Modélisation de l'activité électrique du cerveau*, à l'École Centrale de Lyon, année 2025–2026.
 
+Le [sujet original](sujet-original.pdf) est le document de référence. Le PDF `rapport-complet.pdf` et `RAPPORT.md` sont des versions mises en forme pour la présentation du dépôt ; ils rassemblent les explications, résultats et figures du projet. Les documents de départ sont conservés dans le dossier ci-dessous.
+
 - [Sujet original complet](sujet-original.pdf)
-- [Rapport académique avec le sujet en annexe](rapport-complet.pdf)
-- [Rapport académique en Markdown](RAPPORT.md)
+- [Rapport mis en forme pour le dépôt (PDF)](rapport-complet.pdf)
+- [Version détaillée en Markdown](RAPPORT.md)
 - [Documents initiaux](documents-initiaux)
 
 Ces documents gardent la progression et les noms de fichiers du travail initial. Dans le dépôt, les programmes ont été renommés par thème :

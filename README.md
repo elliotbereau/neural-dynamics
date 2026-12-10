@@ -4,7 +4,7 @@
 
 Ce dépôt présente le travail réalisé dans le cadre du projet de Centrale Lyon : étude d’un modèle de réseau de neurones en temps continu, simulations des effets de la connectivité, calibration des connexions et analyse de perturbations. **Neural Dynamics** est le nom du dépôt ; le titre du projet académique est celui indiqué ci-dessus.
 
-Documents du projet : [rapport complet (PDF)](docs/academic/rapport-complet.pdf) · [sujet original (PDF)](docs/academic/sujet-original.pdf) · [rapport en Markdown](docs/academic/RAPPORT.md).
+Documents : [sujet original de Centrale Lyon (PDF)](docs/academic/sujet-original.pdf) · [rapport mis en forme pour le dépôt (PDF)](docs/academic/rapport-complet.pdf) · [version détaillée en Markdown](docs/academic/RAPPORT.md) · [documents initiaux](docs/academic/documents-initiaux).
 
 $$
 \frac{dS}{dt}=-\lambda S+\Phi(WS+B).
@@ -52,7 +52,7 @@ Les notebooks contiennent leurs résultats et leurs figures. Les calculs Monte C
 | [experiments](experiments) | Explorations à deux neurones et des structures de connectivité. |
 | [notebooks](notebooks) | Calibration, gradient stochastique et propagation des incertitudes. |
 | [tests](tests) | Vérifications numériques des fonctions et du gradient. |
-| [docs](docs) | Étude détaillée, figures, feuille de route et documents académiques. |
+| [docs](docs) | Étude détaillée, figures et documents académiques. |
 
 ## Reproduire les expériences
 
