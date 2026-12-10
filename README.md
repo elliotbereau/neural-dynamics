@@ -8,7 +8,7 @@ The numerical work includes an inverse calibration problem: adjusting the 100 co
 
 The academic project ran from September 2025 to January 2026. The repository was organised and published later to present its code and results. Neural Dynamics is the repository name; the academic project title is given above.
 
-Project documents: [original assignment (French PDF)](docs/academic/sujet-original.pdf) · [formatted project report (French PDF)](docs/academic/rapport-complet.pdf) · [detailed report (French Markdown)](docs/academic/RAPPORT.md) · [initial project materials](docs/academic/documents-initiaux).
+Course-provided assignment sheets and initial teaching materials are not included in the current branch. See the [academic project notes](docs/academic/README.md) for context and repository structure.
 
 The model is
 
