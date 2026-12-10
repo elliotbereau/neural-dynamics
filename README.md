@@ -2,7 +2,7 @@
 
 **Projet de mathématiques appliquées — S5 MTH, École Centrale de Lyon, 2025–2026**
 
-Ce dépôt présente le travail réalisé dans le cadre du projet de Centrale Lyon : étude d’un modèle de réseau de neurones en temps continu, simulations des effets de la connectivité, calibration des connexions et analyse de perturbations. **Neural Dynamics** est le nom du dépôt ; le titre du projet académique est celui indiqué ci-dessus.
+Projet réalisé par **Elliot Béreau** dans le cadre de ce cours : étude d’un modèle de réseau de neurones en temps continu, simulations des effets de la connectivité, calibration des connexions et analyse de perturbations. **Neural Dynamics** est le nom du dépôt ; le titre du projet académique est celui indiqué ci-dessus.
 
 Documents : [sujet original de Centrale Lyon (PDF)](docs/academic/sujet-original.pdf) · [rapport mis en forme pour le dépôt (PDF)](docs/academic/rapport-complet.pdf) · [version détaillée en Markdown](docs/academic/RAPPORT.md) · [documents initiaux](docs/academic/documents-initiaux).
 
