@@ -1,8 +1,10 @@
-# Neural Dynamics
+# Modélisation de l’activité électrique du cerveau
 
-**Comment les connexions entre neurones font-elles émerger une activité collective, et peut-on ajuster ces connexions pour reproduire une dynamique donnée ?**
+**Projet de mathématiques appliquées — S5 MTH, École Centrale de Lyon, 2025–2026**
 
-Ce projet étudie un modèle de réseau de neurones biologiques en temps continu. Il part de simulations simples pour comprendre les effets de l'excitation et de l'inhibition, puis aborde la calibration des connexions et la sensibilité aux perturbations.
+Ce dépôt présente le travail réalisé dans le cadre du projet de Centrale Lyon : étude d’un modèle de réseau de neurones en temps continu, simulations des effets de la connectivité, calibration des connexions et analyse de perturbations. **Neural Dynamics** est le nom du dépôt ; le titre du projet académique est celui indiqué ci-dessus.
+
+Documents du projet : [rapport complet (PDF)](docs/academic/rapport-complet.pdf) · [sujet original (PDF)](docs/academic/sujet-original.pdf) · [rapport en Markdown](docs/academic/RAPPORT.md).
 
 $$
 \frac{dS}{dt}=-\lambda S+\Phi(WS+B).
@@ -14,7 +16,7 @@ Les poids de la matrice $W$ décrivent les connexions entre neurones. Le vecteur
 
 *Une connectivité asymétrique produit ici une activité qui se déplace sur le cercle de neurones. À gauche, la modulation ReLU ; à droite, la logistique.*
 
-## La démarche
+## Travail réalisé dans le cadre du projet
 
 ### Partir de comportements simples
 
@@ -41,14 +43,6 @@ Enfin, on perturbe les conditions initiales et l'input extérieur. Une estimatio
 - Pour l'exemple de perturbation des conditions initiales, la réexécution à graine fixée donne **12,4 % de dépassements** du seuil choisi sur **1 000 tirages**. L'étude précise l'incertitude d'échantillonnage et les limites de la recherche d'un seuil de variabilité.
 
 Les notebooks contiennent leurs résultats et leurs figures. Les calculs Monte Carlo dépendent du modèle, de la discrétisation et des tirages retenus.
-
-## Ce qu'il serait intéressant de poursuivre
-
-La prochaine étape serait de consolider l'estimation des incertitudes sur de nouveaux tirages et de comparer le pas constant du gradient stochastique à des pas décroissants. Une analyse de stabilité permettrait ensuite de mieux expliquer les comportements observés.
-
-À plus long terme, le même modèle pourrait servir de point de départ à l'apprentissage d'une dynamique à partir d'observations, puis à une comparaison avec des réseaux récurrents et des Neural ODEs. Cette extension reste à réaliser.
-
-[Voir les prolongements envisagés](docs/roadmap.md)
 
 ## Explorer le dépôt
 
@@ -96,10 +90,6 @@ Pour exécuter les quatre vérifications numériques :
 python -m unittest discover -s tests -v
 ```
 
-## Origine du projet
+## Pistes pour la suite
 
-Le travail a été commencé à l'École Centrale de Lyon dans le cadre d'un projet de mathématiques appliquées. Les programmes ont été développés avant la création du dépôt ; les premiers commits correspondent à leur organisation et à leur publication sur GitHub.
-
-Les [documents académiques](docs/academic), dont le sujet original et les réponses initiales, sont conservés pour retrouver le contexte. Les commentaires et les explications restent en français. La [note de mise en forme](docs/study.md#programmes) précise les ajustements apportés à la version publiée.
-
-Elliot Béreau
+Les prolongements éventuels seront définis séparément, après discussion. Ils ne font pas partie du travail réalisé dans le cadre du projet S5 MTH présenté ici.

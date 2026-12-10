@@ -1,4 +1,6 @@
-# Prolongements envisagés
+# Note de réflexion — pistes de prolongement à discuter
+
+> Cette note est distincte du projet S5 MTH réalisé à Centrale Lyon. Elle ne provient ni du sujet original ni du rapport académique : ce sont des pistes préliminaires de mise en forme, non réalisées et non encore validées. Elles pourront être revues ou supprimées après discussion.
 
 Les expériences actuelles permettent de simuler le réseau, d'ajuster ses connexions et d'étudier sa sensibilité à certaines perturbations. La suite serait de vérifier plus systématiquement ces résultats, puis de passer de l'ajustement d'un champ connu à l'apprentissage d'une dynamique à partir d'observations.
 

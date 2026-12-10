@@ -1,8 +1,10 @@
 # Dynamique, calibration et incertitudes
 
+**Étude numérique associée au projet de mathématiques appliquées S5 MTH, École Centrale de Lyon (2025–2026).**
+
 L'étude suit une progression : comprendre les effets des connexions, observer ce qui change à grande dimension, ajuster le modèle, puis examiner sa sensibilité. Les expériences et les paramètres sont ceux des programmes du dépôt.
 
-[Présentation du projet](../README.md) · [Prolongements envisagés](roadmap.md) · [Origine académique](academic/README.md)
+[Présentation du projet](../README.md) · [Rapport académique](academic/rapport-complet.pdf) · [Sujet original](academic/sujet-original.pdf) · [Documents académiques](academic/README.md)
 
 ## Parcourir l’étude
 
@@ -371,6 +373,6 @@ Le module src/neural_dynamics/__init__.py est conservé sans modification. Les d
 
 Le [sujet original](academic/sujet-original.pdf) et les [documents initiaux](academic/documents-initiaux) permettent de retrouver le point de départ académique du projet.
 
-## Suite de l’étude
+## Périmètre
 
-Les expériences donnent un point de départ pour comparer les méthodes d'optimisation, préciser les incertitudes et relier la connectivité à la stabilité. Ces trois points permettraient ensuite d'aborder l'apprentissage à partir de trajectoires observées. La [feuille de route](roadmap.md) décrit ces prolongements et les critères de comparaison envisagés.
+Cette étude décrit les simulations, calculs et résultats associés au projet S5 MTH. Les pistes de prolongement ne sont pas incluses dans ce périmètre et restent à discuter séparément.
