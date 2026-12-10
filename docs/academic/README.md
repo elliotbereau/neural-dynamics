@@ -1,22 +1,19 @@
-# Origine académique du projet
+# Academic Project Files
 
-Le point de départ est le projet S5 MTH *Modélisation de l'activité électrique du cerveau*, à l'École Centrale de Lyon, année 2025–2026.
+This repository presents an individual S5 MTH applied mathematics project completed at École Centrale de Lyon during the 2025–26 academic year. It models neural activity with a continuous-time network of coupled nonlinear differential equations.
 
-Le [sujet original](sujet-original.pdf) est le document de référence. Le PDF `rapport-complet.pdf` et `RAPPORT.md` sont des versions mises en forme pour la présentation du dépôt ; ils rassemblent les explications, résultats et figures du projet. Les documents de départ sont conservés dans le dossier ci-dessous.
+The repository's English overview and numerical study are available in the [main README](../../README.md) and [numerical study](../study.md). They describe the implemented model, experiments, selected results and reproduction steps.
 
-- [Sujet original complet](sujet-original.pdf)
-- [Rapport mis en forme pour le dépôt (PDF)](rapport-complet.pdf)
-- [Version détaillée en Markdown](RAPPORT.md)
-- [Documents initiaux](documents-initiaux)
+The code and notebooks are organised by topic:
 
-Ces documents gardent la progression et les noms de fichiers du travail initial. Dans le dépôt, les programmes ont été renommés par thème :
-
-| Nom initial | Emplacement dans le projet |
+| Path | Contents |
 | --- | --- |
-| `Question1.py` | [experiments/two_neurons.py](../../experiments/two_neurons.py) |
-| `Question2.py` | [experiments/network_connectivity.py](../../experiments/network_connectivity.py) |
-| `projet.py` | [src/neural_dynamics/__init__.py](../../src/neural_dynamics/__init__.py) |
-| `question3et5.ipynb` | [notebooks/connectivity_calibration.ipynb](../../notebooks/connectivity_calibration.ipynb) |
-| `question4.ipynb` | [notebooks/initial_state_uncertainty.ipynb](../../notebooks/initial_state_uncertainty.ipynb) |
+| [`experiments/two_neurons.py`](../../experiments/two_neurons.py) | Two-neuron dynamics |
+| [`experiments/network_connectivity.py`](../../experiments/network_connectivity.py) | Network connectivity experiments |
+| [`src/neural_dynamics/`](../../src/neural_dynamics/) | Shared model and plotting functions |
+| [`notebooks/connectivity_calibration.ipynb`](../../notebooks/connectivity_calibration.ipynb) | Connectivity calibration and optimisation experiments |
+| [`notebooks/initial_state_uncertainty.ipynb`](../../notebooks/initial_state_uncertainty.ipynb) | Initial-condition uncertainty analysis |
 
-La présentation actuelle du projet se trouve dans le [README principal](../../README.md) et dans l'[étude numérique](../study.md).
+Course-provided assignment sheets and initial teaching materials have been removed from the current branch because their redistribution rights were not established. Earlier Git commits may still contain those files; the repository history has been preserved.
+
+The self-authored detailed report files in this folder remain in French. The English README and numerical study are the maintained summaries for readers who want the methods and results in English.
